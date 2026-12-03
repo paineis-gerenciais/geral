@@ -6,6 +6,13 @@
 <title>Menu geral</title>
 <meta name="description" content="Menu geral: painéis gerenciais, jogos e apps.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="assets/icone-180.png">
+<meta name="theme-color" content="#f6f3ee">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Menu geral">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <style>
   /* ---------- Fundo: troque aqui quando a imagem chegar (ver README) ---------- */
   :root {
@@ -49,6 +56,8 @@
   .voltar:hover { border-color: var(--texto); }
   header { text-align: center; padding: 48px 16px 12px; }
   .simbolo { display: block; width: 84px; height: 84px; margin: 0 auto 18px; }
+  /* O símbolo da capa é o acesso escondido às prévias: sem destaque ao toque */
+  #simbolo { -webkit-tap-highlight-color: transparent; touch-action: manipulation; -webkit-user-select: none; user-select: none; }
   .marca { display: block; width: min(330px, 78vw); height: auto; margin: 0 auto; }
   .oculto { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   .sobretitulo {
@@ -130,7 +139,7 @@
 </head>
 <body>
 <header>
-  <svg class="simbolo" viewBox="0 0 96 96" aria-hidden="true"><rect fill="#6e1420" x="2" y="2" width="52" height="52" rx="3.5"/><rect fill="#23346b" x="59.5" y="2" width="34.5" height="52" rx="3.5"/><rect fill="#b0904f" x="2" y="59.5" width="34.5" height="34.5" rx="3.5"/><rect fill="#1f5244" x="42" y="59.5" width="52" height="34.5" rx="3.5"/></svg>
+  <svg class="simbolo" id="simbolo" viewBox="0 0 96 96" aria-hidden="true"><rect fill="#6e1420" x="2" y="2" width="52" height="52" rx="3.5"/><rect fill="#23346b" x="59.5" y="2" width="34.5" height="52" rx="3.5"/><rect fill="#b0904f" x="2" y="59.5" width="34.5" height="34.5" rx="3.5"/><rect fill="#1f5244" x="42" y="59.5" width="52" height="34.5" rx="3.5"/></svg>
   <p class="sobretitulo">Menu geral</p>
   <h1 id="frase">Qual porta vamos abrir hoje?</h1>
 </header>
@@ -153,6 +162,23 @@
     "Escolha a sua aventura de hoje"
   ];
   document.getElementById("frase").textContent = frases[Math.floor(Math.random() * frases.length)];
+
+  // Acesso escondido às prévias: 5 toques seguidos no símbolo, em até 3 segundos.
+  // Não é proteção: a página também abre pelo endereço previas.html (ver README).
+  (function () {
+    var toques = [];
+    document.getElementById("simbolo").addEventListener("click", function () {
+      var agora = Date.now();
+      toques = toques.filter(function (t) { return agora - t < 3000; });
+      toques.push(agora);
+      if (toques.length >= 5) { toques = []; location.href = "previas.html"; }
+    });
+  })();
+
+  // App instalável e capa disponível sem internet (sw.js).
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", function () { navigator.serviceWorker.register("sw.js"); });
+  }
 </script>
 </body>
 </html>
