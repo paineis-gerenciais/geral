@@ -1,10 +1,11 @@
 // Service worker da capa: guarda a capa e a página de prévias para abrirem sem internet.
 // Ao mudar a lista de arquivos abaixo, aumente o número da VERSAO (ver README).
-var VERSAO = "geral-v1";
+var VERSAO = "geral-v2";
 var ARQUIVOS = [
   "./",
   "previas.html",
   "favicon.svg",
+  "favicon-previas.svg",
   "manifest.webmanifest",
   "assets/fundo.webp",
   "assets/icone-180.png",

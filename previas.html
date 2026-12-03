@@ -6,7 +6,7 @@
 <title>Prévias</title>
 <meta name="robots" content="noindex, nofollow">
 <meta name="description" content="Versões em teste dos projetos.">
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-previas.svg" type="image/svg+xml">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="assets/icone-180.png">
 <meta name="theme-color" content="#f6f3ee">
@@ -46,7 +46,9 @@
     background: #fff; border: 1px solid var(--linha-fina); border-radius: 8px;
   }
   .voltar:hover { border-color: var(--texto); }
-  header { text-align: center; padding: 84px 16px 12px; }
+  header { text-align: center; padding: 72px 16px 12px; }
+  .simbolo { display: block; width: 84px; height: 84px; margin: 0 auto 18px; }
+  .oculto { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   .sobretitulo {
     margin: 0 0 6px; font-size: 13px; font-weight: 700; letter-spacing: .16em;
     text-transform: uppercase; color: var(--texto-suave);
@@ -93,7 +95,8 @@
   footer { text-align: center; font-size: 13px; padding: 0 16px 20px; color: var(--texto-suave); }
 
   @media (max-width: 560px) {
-    header { padding-top: 76px; }
+    header { padding-top: 72px; }
+    .simbolo { width: 68px; height: 68px; margin-bottom: 14px; }
     .grade { gap: 12px; }
     .botao { min-height: 84px; }
     .icone { width: 60px; height: 60px; }
@@ -106,6 +109,10 @@
 <body>
 <a class="voltar" href="./">← Menu geral</a>
 <header>
+  <svg class="simbolo" viewBox="0 0 96 96" aria-hidden="true"><rect fill="#6e1420" x="2" y="2" width="44" height="44" rx="4"/><g fill="#fff"><rect x="10" y="28" width="7" height="10" rx="1.5"/><rect x="20.5" y="20" width="7" height="18" rx="1.5"/><rect x="31" y="11" width="7" height="27" rx="1.5"/></g>
+<rect fill="#23346b" x="50" y="2" width="44" height="44" rx="4"/><g fill="none" stroke="#fff" stroke-width="2.6" stroke-linejoin="round"><path d="M72 11l13 7.5v15L72 41l-13-7.5v-15z"/><path d="M59 18.5L72 26l13-7.5M72 26v15"/></g><circle cx="72" cy="18.3" r="2.3" fill="#b0904f"/>
+<rect fill="#1f5244" x="2" y="50" width="44" height="44" rx="4"/><path d="M13 72.5l7 7 14-14.5" fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="51.5" y="51.5" width="41" height="41" rx="3.5" fill="none" stroke="#a9a39a" stroke-width="3" stroke-dasharray="6 4.5"/><g transform="translate(72 72) rotate(45) scale(.72)"><mask id="pv-chave"><rect x="-30" y="-30" width="60" height="60" fill="#fff"/><rect x="-3" y="-21" width="6" height="10" fill="#000"/></mask><g mask="url(#pv-chave)" fill="#b0904f"><circle cy="-10" r="8.5"/><rect x="-3.2" y="-10" width="6.4" height="27" rx="3.2"/></g></g><g transform="translate(72 72) rotate(-45) scale(.95)"><g><rect x="-1.3" y="-17" width="2.6" height="18" rx="1" fill="#24272e"/><rect x="-4" y="0" width="8" height="15" rx="3" fill="#24272e"/></g></g></svg>
   <p class="sobretitulo">Prévias</p>
   <h1>Versões em teste</h1>
   <p class="chamada">Estas versões ainda estão sendo testadas. Podem mudar ou falhar a qualquer momento.</p>
@@ -115,15 +122,15 @@
     <ul class="grade">
       <!-- Cada prévia é um <li>. Ver README para incluir, trocar ou tirar. -->
       <li class="azul">
-        <a class="botao" href="../quadra-previa/"><span class="icone"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1.8"/><rect class="cheio" x="13" y="4" width="7" height="7" rx="1.8"/><rect class="cheio" x="4" y="13" width="7" height="7" rx="1.8"/><rect x="13" y="13" width="7" height="7" rx="1.8"/></svg></span><span class="rotulo"><span class="linha">Jogo diário de grupos de palavras</span><span class="nome">Quadra</span></span></a>
-        <a class="publicada" href="../quadra/">Versão publicada →</a>
+        <a class="botao" href="../quadra-previa/" target="_blank" rel="noopener"><span class="icone"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1.8"/><rect class="cheio" x="13" y="4" width="7" height="7" rx="1.8"/><rect class="cheio" x="4" y="13" width="7" height="7" rx="1.8"/><rect x="13" y="13" width="7" height="7" rx="1.8"/></svg></span><span class="rotulo"><span class="linha">Jogo diário de grupos de palavras</span><span class="nome">Quadra</span><span class="oculto"> (abre em nova aba)</span></span></a>
+        <a class="publicada" href="../quadra/" target="_blank" rel="noopener">Versão publicada →<span class="oculto"> (abre em nova aba)</span></a>
       </li>
       <li class="azul">
-        <a class="botao" href="../torres-do-reino-previa/"><span class="icone"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h2.4v2h2.2V4h2.8v2h2.2V4H18v5l-1.5 1.5V21h-9V10.5L6 9z"/><path d="M10.5 21v-3.6a1.5 1.5 0 0 1 3 0V21"/></svg></span><span class="rotulo"><span class="linha">Jogo de defesa de torres</span><span class="nome">Torres do Reino</span></span></a>
-        <a class="publicada" href="../torres-do-reino/">Versão publicada →</a>
+        <a class="botao" href="../torres-do-reino-previa/" target="_blank" rel="noopener"><span class="icone"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h2.4v2h2.2V4h2.8v2h2.2V4H18v5l-1.5 1.5V21h-9V10.5L6 9z"/><path d="M10.5 21v-3.6a1.5 1.5 0 0 1 3 0V21"/></svg></span><span class="rotulo"><span class="linha">Jogo de defesa de torres</span><span class="nome">Torres do Reino</span><span class="oculto"> (abre em nova aba)</span></span></a>
+        <a class="publicada" href="../torres-do-reino/" target="_blank" rel="noopener">Versão publicada →<span class="oculto"> (abre em nova aba)</span></a>
       </li>
       <li class="azul">
-        <a class="botao" href="../bancada-previa/"><span class="icone"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12"/><path d="M12 4l3.6 11.2"/><circle class="cheio" cx="16.4" cy="17.6" r="2.6"/><path d="M7 17.4q2.4 1.6 4.6 1.9" stroke-dasharray="1.2 1.8"/></svg></span><span class="rotulo"><span class="linha">Laboratório de física interativo</span><span class="nome">Bancada</span></span></a>
+        <a class="botao" href="../bancada-previa/" target="_blank" rel="noopener"><span class="icone"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12"/><path d="M12 4l3.6 11.2"/><circle class="cheio" cx="16.4" cy="17.6" r="2.6"/><path d="M7 17.4q2.4 1.6 4.6 1.9" stroke-dasharray="1.2 1.8"/></svg></span><span class="rotulo"><span class="linha">Laboratório de física interativo</span><span class="nome">Bancada</span><span class="oculto"> (abre em nova aba)</span></span></a>
         <span class="sem-publicada">Ainda sem versão publicada</span>
       </li>
     </ul>
