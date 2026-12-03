@@ -17,6 +17,7 @@ Publicação: GitHub Pages → https://paineis-gerenciais.github.io/geral/
 - `ARTE.md` — estilo dos quatro menus, cores e prompts das imagens de fundo.
 - `assets/fundo.webp` — imagem de fundo.
 - `previas.html` — página escondida com as versões em teste (prévias) dos projetos.
+- `assets/icone-previas.svg` e `favicon-previas.svg` — ícones da página de prévias (ver abaixo).
 - `manifest.webmanifest`, `sw.js` e `assets/icone-*.png` — o que faz a capa virar app instalável (PWA).
 
 ## Trocar um texto ou um endereço
@@ -53,4 +54,6 @@ A página `previas.html` reúne as versões em teste dos projetos, com link para
 
 - **Como abrir:** toque 5 vezes seguidas no símbolo do alto da capa, em até 3 segundos. Ou abra o endereço direto: https://paineis-gerenciais.github.io/geral/previas.html
 - **Não é proteção.** As prévias são públicas: quem tem o endereço, ou lê o código da capa, chega nelas. A página só pede aos buscadores para não listá-la (`noindex`).
+- **Links em nova aba:** as prévias e as versões publicadas abrem em nova aba (`target="_blank"`). Mantenha isso ao incluir uma prévia.
+- **Ícones:** no alto da página, os três menus (gráfico, dado e "feito") com a quarta casa em obra (`assets/icone-previas.svg`, também escrito dentro da página). Na aba do navegador, o símbolo da capa com o bloco verde faltando e uma chave de boca (`favicon-previas.svg`), que continua legível em tamanho pequeno.
 - **Incluir, trocar ou tirar uma prévia:** cada prévia é um `<li>` em `previas.html`. O endereço da prévia fica no primeiro `href`; o da versão publicada, no link "Versão publicada". Sem versão publicada, use `<span class="sem-publicada">Ainda sem versão publicada</span>`.
