@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prévias</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Versões em teste dos projetos.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="assets/icone-180.png">
+<meta name="theme-color" content="#f6f3ee">
+<style>
+  :root {
+    --fundo: url("assets/fundo.webp");
+    --veu: rgba(246, 243, 238, .55);   /* um pouco mais claro que a capa */
+    --base: #f6f3ee;
+    --texto: #24272e;
+    --texto-suave: #6b6f78;
+    --linha-fina: #e2ddd5;
+    --ouro: #b0904f;
+  }
+  .azul { --cor: #23346b; }
+
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body {
+    min-height: 100vh;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    color: var(--texto);
+    background: var(--base);
+    display: flex;
+    flex-direction: column;
+  }
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(var(--veu), var(--veu)), var(--fundo) center / cover no-repeat, var(--base);
+  }
+  .voltar {
+    position: absolute; top: 16px; left: 16px;
+    display: inline-flex; align-items: center; min-height: 44px; padding: 8px 16px;
+    font-weight: 600; font-size: 15px; text-decoration: none; color: var(--texto);
+    background: #fff; border: 1px solid var(--linha-fina); border-radius: 8px;
+  }
+  .voltar:hover { border-color: var(--texto); }
+  header { text-align: center; padding: 84px 16px 12px; }
+  .sobretitulo {
+    margin: 0 0 6px; font-size: 13px; font-weight: 700; letter-spacing: .16em;
+    text-transform: uppercase; color: var(--texto-suave);
+  }
+  h1 { margin: 0; font-size: clamp(27px, 4.6vw, 40px); font-weight: 700; letter-spacing: -.015em; text-wrap: balance; }
+  .chamada { margin: 8px auto 0; max-width: 34em; font-size: 17px; color: var(--texto-suave); text-wrap: pretty; }
+  main { flex: 1; padding: 26px 16px 48px; }
+  .grade {
+    list-style: none; margin: 0 auto; padding: 0; max-width: 1180px;
+    display: flex; flex-wrap: wrap; justify-content: center; gap: 16px 20px;
+  }
+  .grade li { width: min(372px, 100%); display: flex; flex-direction: column; }
+
+  .botao {
+    position: relative;
+    display: flex; align-items: center; gap: 16px;
+    min-height: 92px; padding: 12px 18px 12px 12px;
+    background: #fff; border: 1px solid var(--linha-fina); border-radius: 12px 12px 0 0;
+    color: var(--texto); text-decoration: none;
+    box-shadow: 0 1px 2px rgba(36, 39, 46, .05);
+    transition: border-color .16s ease, box-shadow .16s ease;
+  }
+  .botao:hover { border-color: var(--cor); box-shadow: 0 8px 18px rgba(36, 39, 46, .12); }
+  .botao:focus-visible, .voltar:focus-visible, .publicada:focus-visible { outline: 3px solid var(--ouro); outline-offset: 3px; }
+  .icone {
+    flex: none; display: grid; place-items: center;
+    width: 68px; height: 68px; border-radius: 8px;
+    background: var(--cor); color: #fff;
+  }
+  .icone svg { width: 38px; height: 38px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+  .icone .cheio { fill: currentColor; stroke: none; }
+  .rotulo { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+  .linha { font-size: 13.5px; font-weight: 600; letter-spacing: .01em; color: var(--cor); }
+  .nome { font-size: 21px; font-weight: 700; letter-spacing: -.01em; line-height: 1.15; }
+  /* Faixa de baixo do cartão: link para a versão publicada */
+  .publicada, .sem-publicada {
+    display: flex; align-items: center; min-height: 44px; padding: 8px 18px;
+    background: rgba(255, 255, 255, .86); border: 1px solid var(--linha-fina); border-top: 0;
+    border-radius: 0 0 12px 12px; font-size: 14.5px;
+  }
+  .publicada { font-weight: 700; color: var(--cor); text-decoration: none; }
+  .publicada:hover { text-decoration: underline; }
+  .sem-publicada { color: var(--texto-suave); }
+  footer { text-align: center; font-size: 13px; padding: 0 16px 20px; color: var(--texto-suave); }
+
+  @media (max-width: 560px) {
+    header { padding-top: 76px; }
+    .grade { gap: 12px; }
+    .botao { min-height: 84px; }
+    .icone { width: 60px; height: 60px; }
+    .icone svg { width: 34px; height: 34px; }
+    .nome { font-size: 19.5px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .botao { transition: none; } }
+</style>
+</head>
+<body>
+<a class="voltar" href="./">← Menu geral</a>
+<header>
+  <p class="sobretitulo">Prévias</p>
+  <h1>Versões em teste</h1>
+  <p class="chamada">Estas versões ainda estão sendo testadas. Podem mudar ou falhar a qualquer momento.</p>
+</header>
+<main>
+  <nav aria-label="Prévias">
+    <ul class="grade">
+      <!-- Cada prévia é um <li>. Ver README para incluir, trocar ou tirar. -->
+      <li class="azul">
+        <a class="botao" href="../quadra-previa/"><span class="icone"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1.8"/><rect class="cheio" x="13" y="4" width="7" height="7" rx="1.8"/><rect class="cheio" x="4" y="13" width="7" height="7" rx="1.8"/><rect x="13" y="13" width="7" height="7" rx="1.8"/></svg></span><span class="rotulo"><span class="linha">Jogo diário de grupos de palavras</span><span class="nome">Quadra</span></span></a>
+        <a class="publicada" href="../quadra/">Versão publicada →</a>
+      </li>
+      <li class="azul">
+        <a class="botao" href="../torres-do-reino-previa/"><span class="icone"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h2.4v2h2.2V4h2.8v2h2.2V4H18v5l-1.5 1.5V21h-9V10.5L6 9z"/><path d="M10.5 21v-3.6a1.5 1.5 0 0 1 3 0V21"/></svg></span><span class="rotulo"><span class="linha">Jogo de defesa de torres</span><span class="nome">Torres do Reino</span></span></a>
+        <a class="publicada" href="../torres-do-reino/">Versão publicada →</a>
+      </li>
+      <li class="azul">
+        <a class="botao" href="../bancada-previa/"><span class="icone"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12"/><path d="M12 4l3.6 11.2"/><circle class="cheio" cx="16.4" cy="17.6" r="2.6"/><path d="M7 17.4q2.4 1.6 4.6 1.9" stroke-dasharray="1.2 1.8"/></svg></span><span class="rotulo"><span class="linha">Laboratório de física interativo</span><span class="nome">Bancada</span></span></a>
+        <span class="sem-publicada">Ainda sem versão publicada</span>
+      </li>
+    </ul>
+  </nav>
+</main>
+<footer>Menu geral · prévias</footer>
+<script>
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", function () { navigator.serviceWorker.register("sw.js"); });
+  }
+</script>
+</body>
+</html>

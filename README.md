@@ -16,6 +16,8 @@ Publicação: GitHub Pages → https://paineis-gerenciais.github.io/geral/
 - `favicon.svg` — ícone da aba do navegador.
 - `ARTE.md` — estilo dos quatro menus, cores e prompts das imagens de fundo.
 - `assets/fundo.webp` — imagem de fundo.
+- `previas.html` — página escondida com as versões em teste (prévias) dos projetos.
+- `manifest.webmanifest`, `sw.js` e `assets/icone-*.png` — o que faz a capa virar app instalável (PWA).
 
 ## Trocar um texto ou um endereço
 
@@ -34,3 +36,21 @@ O fundo é a imagem `assets/fundo.webp`, com um véu marfim por cima para não d
 - **Trocar a imagem:** salve a nova por cima de `assets/fundo.webp` (1920 px de largura, até 300 KB).
 - **Clarear ou escurecer:** no alto do `index.html`, mude o último número de `--veu`. Mais perto de `1` clareia; mais perto de `0` mostra mais a imagem.
 - **Tirar a imagem:** no alto do `index.html`, troque o valor de `--fundo` por `none`. O fundo volta ao marfim liso.
+
+## App instalável (PWA)
+
+A capa pode ser instalada no celular e no computador ("Adicionar à tela inicial" ou "Instalar app").
+
+- O app abre o site inteiro na própria janela: capa, menus e projetos. Isso vem do `"scope": "/"` em `manifest.webmanifest`.
+- Sem internet, abrem só a capa e a página de prévias. Os menus e os projetos precisam de internet.
+- As páginas sempre buscam a versão nova quando há internet. Imagens e ícones usam a cópia guardada e se atualizam em segundo plano.
+- **Trocou a imagem de fundo, os ícones ou incluiu um arquivo novo?** Aumente o número de `VERSAO` no alto do `sw.js` (ex.: `geral-v1` → `geral-v2`). Se o arquivo for novo, inclua o caminho na lista `ARQUIVOS`.
+- Os ícones vêm do símbolo de quatro blocos, em fundo marfim: `icone-192.png` e `icone-512.png` (uso geral), `icone-maskable-512.png` (Android, com margem para o recorte redondo) e `icone-180.png` (iPhone).
+
+## Prévias (página escondida)
+
+A página `previas.html` reúne as versões em teste dos projetos, com link para a versão publicada de cada um.
+
+- **Como abrir:** toque 5 vezes seguidas no símbolo do alto da capa, em até 3 segundos. Ou abra o endereço direto: https://paineis-gerenciais.github.io/geral/previas.html
+- **Não é proteção.** As prévias são públicas: quem tem o endereço, ou lê o código da capa, chega nelas. A página só pede aos buscadores para não listá-la (`noindex`).
+- **Incluir, trocar ou tirar uma prévia:** cada prévia é um `<li>` em `previas.html`. O endereço da prévia fica no primeiro `href`; o da versão publicada, no link "Versão publicada". Sem versão publicada, use `<span class="sem-publicada">Ainda sem versão publicada</span>`.
