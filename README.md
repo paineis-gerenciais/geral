@@ -42,7 +42,9 @@ O fundo é a imagem `assets/fundo.webp`, com um véu marfim por cima para não d
 
 A capa pode ser instalada no celular e no computador ("Adicionar à tela inicial" ou "Instalar app").
 
-- O app abre o site inteiro na própria janela: capa, menus e projetos. Isso vem do `"scope": "/"` em `manifest.webmanifest`.
+- O app instalado cobre só a pasta `/geral/` (`"id": "/geral/"` e `"scope": "./"` em `manifest.webmanifest`). Os menus e os projetos abrem no navegador.
+- **Não use `"scope": "/"` nem `"id": "./"`.** Com escopo na raiz, o Chrome do Android trata todo jogo e app do endereço `paineis-gerenciais.github.io` como parte do Menu geral: diz que o jogo "já está instalado", não cria ícone próprio e abre o jogo na janela do menu. O id `"./"` vira a raiz do endereço e se confunde com outros apps que usaram o mesmo id. Cada app do site tem id e escopo da própria pasta.
+- Quem instalou o Menu geral antes desta correção precisa desinstalar e instalar de novo uma vez.
 - Sem internet, abrem só a capa e a página de prévias. Os menus e os projetos precisam de internet.
 - As páginas sempre buscam a versão nova quando há internet. Imagens e ícones usam a cópia guardada e se atualizam em segundo plano.
 - **Trocou a imagem de fundo, os ícones ou incluiu um arquivo novo?** Aumente o número de `VERSAO` no alto do `sw.js` (ex.: `geral-v1` → `geral-v2`). Se o arquivo for novo, inclua o caminho na lista `ARQUIVOS`.
